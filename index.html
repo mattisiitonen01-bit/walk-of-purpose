@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walk of Purpose 2027 – Lose weight by walking, without giving up the treats</title>
-<meta name="description" content="A free 12-week walking group starting 1 January 2027. Lose weight by walking and small daily habits, without giving up the treats. Doors close 31 December.">
+<title>Walk of Purpose 2027 – Lose weight by walking, without giving up the chocolate</title>
+<meta name="description" content="A free 12-week programme starting 1 January 2027. Lose weight by walking, without giving up the chocolate. Under 30 minutes a day, weekly group calls, daily WhatsApp support. Doors close 31 December.">
 <meta property="og:title" content="Walk of Purpose 2027">
-<meta property="og:description" content="Lose weight by walking, without giving up the treats. Free for founding members. Starts 1 January.">
+<meta property="og:description" content="Lose weight by walking, without giving up the chocolate. A free 12-week programme, starting 1 January.">
 <meta property="og:image" content="assets/sunset.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,18 @@
   .hero p.lead{font-size:clamp(17px,1.8vw,19px);color:#e4ddcf;max-width:480px;margin-top:20px}
   .cta{display:inline-block;margin-top:30px;background:var(--gold);color:#1a1a1a;font-weight:700;font-family:Merriweather,Georgia,serif;text-decoration:none;padding:16px 28px;border-radius:10px;font-size:17px;transition:background .2s}
   .cta:hover{background:var(--gold-dark)}
+  .signup{margin-top:30px;max-width:480px}
+  form.inline{display:flex;flex-wrap:wrap;gap:10px}
+  form.inline input[type=email]{flex:1 1 220px}
+  form.inline button{flex:0 0 auto;width:auto;margin-top:0;padding:13px 24px}
+  form.inline .err{flex-basis:100%;margin-top:0}
+  .signup .thanks{text-align:left;padding:4px 0}
+  .formcard input[type=email]{margin-top:4px}
+  input[type=email]{background:#f6f2e9;color:#1a1a1a;border-color:transparent}
+  input[type=email]::placeholder{color:#7a7366}
+  .countdown{margin-top:14px;font-size:15px;color:var(--text);max-width:480px}
+  .countdown b{color:var(--gold)}
+  .hero .countdown{order:2}
   .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:var(--muted);font-size:15px}
   .facts span::before{content:"●";color:var(--gold);font-size:9px;margin-right:8px;vertical-align:2px}
 
@@ -85,10 +97,14 @@
 
   @media (max-width:820px){
     .hero{min-height:0;display:block}
-    .hero img{position:relative;height:56vh;min-height:320px;object-position:65% 45%}
-    .hero::after{inset:auto 0 0 0;top:calc(56vh - 120px);height:120px;background:linear-gradient(180deg,rgba(28,27,25,0) 0%,var(--bg) 100%)}
-    .hero .wrap{padding-top:8px;padding-bottom:48px;background:var(--bg)}
-    .hero h1{max-width:none}
+    .hero img{position:relative;height:34vh;min-height:220px;object-position:65% 45%}
+    .hero::after{inset:auto 0 0 0;top:calc(34vh - 90px);height:90px;background:linear-gradient(180deg,rgba(28,27,25,0) 0%,var(--bg) 100%)}
+    .hero .wrap{padding-top:4px;padding-bottom:48px;background:var(--bg);display:flex;flex-direction:column;align-items:flex-start}
+    .hero h1{max-width:none;font-size:30px}
+    .eyebrow{margin-bottom:14px}
+    .signup{order:1;margin-top:20px;width:100%}
+    .facts{order:3}
+    .hero p.lead{margin-top:12px}
     .story,.offer{grid-template-columns:1fr;gap:32px}
     .steps{grid-template-columns:1fr}
     section{padding:60px 0}
@@ -101,10 +117,20 @@
   <img src="assets/sunset.jpg" alt="Matti sitting on a mountain top above the sea at sunset">
   <div class="wrap">
     <span class="eyebrow">Walk of Purpose 2027</span>
-    <h1>Lose weight by walking, <em>without giving up the treats.</em></h1>
-    <p class="lead">Most diets fail because you give up everything you enjoy. Walk of Purpose helps you lose weight with daily walks and small habits, so you keep the treats and keep the results.</p>
-    <a class="cta" href="#join">Count me in</a>
-    <div class="facts"><span>Free for founding members</span><span>Starts 1 January</span><span>Doors close 31 December</span></div>
+    <h1>Lose weight by walking, <em>without giving up the chocolate.</em></h1>
+    <p class="lead">A free 12-week programme. Under 30 minutes a day, weekly group calls with me, and daily support on WhatsApp.</p>
+    <div class="signup">
+      <form class="wop-form inline" novalidate>
+        <input name="fields[email]" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <button type="submit">Count me in</button>
+        <p class="err">Please enter a valid email.</p>
+      </form>
+      <div class="thanks"><h3>You're in! 🎉</h3><p>Check your inbox for a welcome email from me. See you on the walk.</p></div>
+    </div>
+    <p class="countdown">⏳ Free to join until 31 December. After that, it becomes a paid programme.</p>
+    <div class="facts"><span>Start 1 January</span></div>
   </div>
 </header>
 
@@ -142,29 +168,25 @@
         <li>A short weekly email from me: what I'm doing and what's working</li>
         <li>The free 10X Habits Tracker to measure your daily wins</li>
         <li>An optional WhatsApp group for daily walks, check-ins and encouragement</li>
-        <li>Group calls from spring 2027</li>
+        <li>Weekly group calls with me, starting 1 January</li>
         <li>The full Walk of Purpose programme when it launches in April</li>
       </ul>
       <p class="note">We start together on 1 January. After 31 December the doors close, and new members join the paid programme from April. 1:1 coaching isn't included, but founding members get a discount.</p>
     </div>
 
     <div class="formcard">
-      <form id="wop-form" novalidate>
+      <form class="wop-form" novalidate>
         <h3>Walk with me in 2027</h3>
-        <p class="sub">Free. Takes 20 seconds.</p>
-        <label for="f-name">First name</label>
-        <input id="f-name" name="fields[name]" type="text" autocomplete="given-name" required>
-        <label for="f-email">Email</label>
-        <input id="f-email" name="fields[email]" type="email" autocomplete="email" required>
-        <label for="f-purpose">What's your purpose for walking? <span class="opt">(optional)</span></label>
-        <textarea id="f-purpose" name="fields[walking_purpose]" placeholder="e.g. feel good in my summer clothes, keep up with my kids, clear my head"></textarea>
+        <p class="sub">Free. Just your email.</p>
+        <input name="fields[email]" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
         <input type="hidden" name="ml-submit" value="1">
         <input type="hidden" name="anticsrf" value="true">
-        <button type="submit" id="f-btn">Count me in</button>
-        <p class="err" id="f-err">Please add your first name and a valid email.</p>
-        <p class="small">The WhatsApp group is optional. If you join it, other members can see your phone number. Your name and email are stored with MailerLite and used only to send you Walk of Purpose emails; unsubscribe any time with one click. I share what works for me; this isn't medical advice. Check with your doctor if you have health concerns.</p>
+        <button type="submit">Count me in</button>
+        <p class="err">Please enter a valid email.</p>
+        <p class="countdown">⏳ Free to join until 31 December. After that, it becomes a paid programme.</p>
+        <p class="small">The WhatsApp group is optional. If you join it, other members can see your phone number. Your email is stored with MailerLite and used only to send you Walk of Purpose emails; unsubscribe any time with one click. I share what works for me; this isn't medical advice. Check with your doctor if you have health concerns.</p>
       </form>
-      <div class="thanks" id="f-thanks">
+      <div class="thanks">
         <h3>You're in! 🎉</h3>
         <p>Check your inbox for a welcome email from me. I'll send the WhatsApp invite and everything you need before 1 January. See you on the walk.</p>
       </div>
@@ -182,29 +204,34 @@
 <script>
 (function(){
   var ACTION = "https://assets.mailerlite.com/jsonp/2833792/forms/206407190003582271/subscribe";
-  var form = document.getElementById('wop-form');
-  var btn = document.getElementById('f-btn');
-  var err = document.getElementById('f-err');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = form.elements['fields[name]'].value.trim();
-    var email = form.elements['fields[email]'].value.trim();
-    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.style.display='block'; return; }
-    err.style.display='none';
-    btn.disabled = true; btn.textContent = 'Sending…';
-    var data = new FormData(form);
-    fetch(ACTION, {method:'POST', body:data, mode:'no-cors'})
-      .then(function(){ done(); })
-      .catch(function(){
-        btn.disabled = false; btn.textContent = 'Count me in';
-        err.textContent = 'Something went wrong. Please try again in a moment.';
-        err.style.display = 'block';
-      });
+  // Doors close at the end of 31 Dec 2026, Amsterdam time (= 1 Jan 2027 00:00 CET).
+  var CLOSE = Date.parse('2027-01-01T00:00:00+01:00');
+  var left = CLOSE - Date.now(), days = Math.floor(left / 86400000);
+  document.querySelectorAll('.countdown').forEach(function(el){
+    if (left <= 0) { el.style.display = 'none'; return; }
+    el.innerHTML = days >= 1
+      ? '⏳ <b>' + days + (days === 1 ? ' day' : ' days') + ' left</b> to join for free. After 31 December it becomes a paid programme.'
+      : '⏳ <b>Last day</b> to join for free. From tomorrow it becomes a paid programme.';
   });
-  function done(){
-    form.style.display = 'none';
-    document.getElementById('f-thanks').style.display = 'block';
-  }
+  document.querySelectorAll('.wop-form').forEach(function(form){
+    var btn = form.querySelector('button');
+    var err = form.querySelector('.err');
+    var thanks = form.parentNode.querySelector('.thanks');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = form.elements['fields[email]'].value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Please enter a valid email.'; err.style.display='block'; return; }
+      err.style.display='none';
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(ACTION, {method:'POST', body:new FormData(form), mode:'no-cors'})
+        .then(function(){ form.style.display='none'; thanks.style.display='block'; })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = 'Count me in';
+          err.textContent = 'Something went wrong. Please try again in a moment.';
+          err.style.display = 'block';
+        });
+    });
+  });
 })();
 </script>
 </body>
