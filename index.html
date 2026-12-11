@@ -216,7 +216,10 @@
   document.querySelectorAll('.countdown').forEach(function(el){
     if (left <= 0) { el.style.display = 'none'; return; }
     if (full) { el.innerHTML = '⏳ <b>All 12 seats are taken.</b> Join the waitlist for the weekly emails, the tracker and first access to the next round.'; return; }
-    var seats = '<b>' + SEATS_LEFT + ' of ' + SEATS_TOTAL + ' seats left</b>';
+    // Show the exact count only when few seats remain; until then just the limit.
+    var seats = SEATS_LEFT <= 5
+      ? '<b>Only ' + SEATS_LEFT + (SEATS_LEFT === 1 ? ' seat' : ' seats') + ' left</b>'
+      : '<b>Only ' + SEATS_TOTAL + ' seats</b>';
     el.innerHTML = days >= 1
       ? '⏳ ' + seats + ' · ' + days + (days === 1 ? ' day' : ' days') + ' left to join for free. After 31 December it becomes a paid programme.'
       : '⏳ ' + seats + ' · Last day to join for free. From tomorrow it becomes a paid programme.';
