@@ -119,7 +119,7 @@
   <div class="wrap">
     <span class="eyebrow">Walk of Purpose 2027</span>
     <h1>Lose weight by walking, <em>without giving up the cake.</em></h1>
-    <p class="lead">A free 12-week programme. 30 minutes a day, weekly group calls with me, and daily WhatsApp chats to help you reach the body you want.</p>
+    <p class="lead">A free 12-week programme for 12 people. 30 minutes a day, weekly group calls with me, and daily WhatsApp chats to help you reach the body you want.</p>
     <div class="signup">
       <form class="wop-form inline" novalidate>
         <input name="fields[email]" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
@@ -168,13 +168,13 @@
       <div class="kicker">Early members</div>
       <h2>Join before 31 December and it's free for all of 2027.</h2>
       <ul class="ticks">
-        <li>Weekly group calls with me, starting 1 January</li>
-        <li>Daily WhatsApp chats for check-ins and encouragement (optional)</li>
+        <li>Weekly group video calls with me on WhatsApp, starting 1 January</li>
+        <li>A small WhatsApp group of 12 for daily check-ins and encouragement</li>
         <li>The free 10X Habits Tracker to measure your daily wins</li>
         <li>A short weekly email from me: what I'm doing and what's working</li>
         <li>Everything I add during 2027, at no cost</li>
       </ul>
-      <p class="note">We start together on 1 January. Doors close on 31 December; after that, joining is paid. 1:1 coaching isn't included, but early members get a discount.</p>
+      <p class="note">We start together on 1 January. There are only 12 seats, and doors close on 31 December. When the seats are gone, you can join the waitlist: you'll still get the weekly emails, the tracker and first access to the next round. 1:1 coaching isn't included, but early members get a discount.</p>
     </div>
 
     <div class="formcard">
@@ -187,7 +187,7 @@
         <button type="submit">Count me in</button>
         <p class="err">Please enter a valid email.</p>
         <p class="countdown">⏳ Free to join until 31 December. After that, it becomes a paid programme.</p>
-        <p class="small">The WhatsApp chats are optional. In the group chat, other members can see your phone number. Your email is stored with MailerLite and used only to send you Walk of Purpose emails; unsubscribe any time with one click. I share what works for me; this isn't medical advice. Check with your doctor if you have health concerns.</p>
+        <p class="small">The programme runs in a WhatsApp group, where other members can see your phone number. Your email is stored with MailerLite and used only to send you Walk of Purpose emails; unsubscribe any time with one click. I share what works for me; this isn't medical advice. Check with your doctor if you have health concerns.</p>
       </form>
       <div class="thanks">
         <h3>You're in! 🎉</h3>
@@ -209,13 +209,19 @@
   var ACTION = "https://assets.mailerlite.com/jsonp/2833792/forms/206407190003582271/subscribe";
   // Doors close at the end of 31 Dec 2026, Amsterdam time (= 1 Jan 2027 00:00 CET).
   var CLOSE = Date.parse('2027-01-01T00:00:00+01:00');
+  // SEATS_LEFT is updated by hand when Matti confirms a seat is taken. Never show a number that isn't true.
+  var SEATS_TOTAL = 12, SEATS_LEFT = 12;
   var left = CLOSE - Date.now(), days = Math.floor(left / 86400000);
+  var full = SEATS_LEFT <= 0;
   document.querySelectorAll('.countdown').forEach(function(el){
     if (left <= 0) { el.style.display = 'none'; return; }
+    if (full) { el.innerHTML = '⏳ <b>All 12 seats are taken.</b> Join the waitlist for the weekly emails, the tracker and first access to the next round.'; return; }
+    var seats = '<b>' + SEATS_LEFT + ' of ' + SEATS_TOTAL + ' seats left</b>';
     el.innerHTML = days >= 1
-      ? '⏳ <b>' + days + (days === 1 ? ' day' : ' days') + ' left</b> to join for free. After 31 December it becomes a paid programme.'
-      : '⏳ <b>Last day</b> to join for free. From tomorrow it becomes a paid programme.';
+      ? '⏳ ' + seats + ' · ' + days + (days === 1 ? ' day' : ' days') + ' left to join for free. After 31 December it becomes a paid programme.'
+      : '⏳ ' + seats + ' · Last day to join for free. From tomorrow it becomes a paid programme.';
   });
+  if (full) document.querySelectorAll('.wop-form button').forEach(function(b){ b.textContent = 'Join the waitlist'; });
   document.querySelectorAll('.wop-form').forEach(function(form){
     var btn = form.querySelector('button');
     var err = form.querySelector('.err');
@@ -229,7 +235,7 @@
       fetch(ACTION, {method:'POST', body:new FormData(form), mode:'no-cors'})
         .then(function(){ form.style.display='none'; thanks.style.display='block'; })
         .catch(function(){
-          btn.disabled = false; btn.textContent = 'Count me in';
+          btn.disabled = false; btn.textContent = full ? 'Join the waitlist' : 'Count me in';
           err.textContent = 'Something went wrong. Please try again in a moment.';
           err.style.display = 'block';
         });
