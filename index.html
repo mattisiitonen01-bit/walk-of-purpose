@@ -57,7 +57,17 @@
   .facts span::before{content:"●";color:var(--gold);font-size:9px;margin-right:8px;vertical-align:2px}
 
   section{padding:84px 0}
-  section.alt{background:var(--bg2)}
+  section.alt{background:transparent}
+  /* One seamless background for everything below the hero: soft warm glows + a faint trail-map pattern that fades in and out */
+  .flow{position:relative;background:
+    radial-gradient(ellipse 38% 22% at 15% 14%,rgba(239,179,7,.13),transparent 70%),
+    radial-gradient(ellipse 40% 20% at 88% 45%,rgba(239,179,7,.12),transparent 70%),
+    radial-gradient(ellipse 55% 22% at 50% 82%,rgba(239,140,7,.16),transparent 72%),
+    var(--bg)}
+  .flow::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/topo.svg) top center/1600px auto repeat-y;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 260px,#000 calc(100% - 260px),transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 260px,#000 calc(100% - 260px),transparent 100%)}
+  .flow>section,.flow>footer{position:relative;z-index:1}
   h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
   .kicker{color:var(--gold);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
 
@@ -110,7 +120,7 @@
   .thanks p{color:#ddd6c8}
   .err{display:none;color:#ffb4a2;font-size:14px;margin-top:10px}
 
-  footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   @media (max-width:820px){
@@ -154,7 +164,8 @@
   </div>
 </header>
 
-<section>
+<div class="flow">
+<section class="story-section">
   <div class="wrap story">
     <figure class="proof">
       <img src="assets/before-after.jpg" alt="Matti's weight chart from April to June 2026, with before and after photos">
@@ -184,7 +195,7 @@
   </div>
 </section>
 
-<section id="join">
+<section id="join" class="join-section">
   <div class="wrap offer">
     <div>
       <div class="kicker">Early members</div>
@@ -225,6 +236,7 @@
     <span>Follow the journey on <a href="https://www.youtube.com/@mattithewalkingguy" rel="noopener">YouTube</a></span>
   </div>
 </footer>
+</div>
 
 <script>
 (function(){
