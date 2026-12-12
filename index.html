@@ -213,13 +213,16 @@
 
 <script>
 (function(){
-  var ACTION = "https://assets.mailerlite.com/jsonp/2833792/forms/206407190003582271/subscribe";
+  var ACTION_GROUP = "https://assets.mailerlite.com/jsonp/2833792/forms/206407190003582271/subscribe";
+  var ACTION_WAITLIST = "https://assets.mailerlite.com/jsonp/2833792/forms/206634137712330060/subscribe";
   // Doors close at the end of 31 Dec 2026, Amsterdam time (= 1 Jan 2027 00:00 CET).
   var CLOSE = Date.parse('2027-01-01T00:00:00+01:00');
   // SEATS_LEFT is updated by hand when Matti confirms a seat is taken. Never show a number that isn't true.
   var SEATS_TOTAL = 12, SEATS_LEFT = 12;
   var left = CLOSE - Date.now(), days = Math.floor(left / 86400000);
   var full = SEATS_LEFT <= 0;
+  // When all seats are taken, new sign-ups go to the waitlist group (tracker-only welcome email).
+  var ACTION = full ? ACTION_WAITLIST : ACTION_GROUP;
   document.querySelectorAll('.countdown').forEach(function(el){
     if (left <= 0) { el.style.display = 'none'; return; }
     if (full) { el.innerHTML = '⏳ <b>All 12 seats are taken.</b> Join the waitlist for the weekly emails, the tracker and first access to the next round.'; return; }
