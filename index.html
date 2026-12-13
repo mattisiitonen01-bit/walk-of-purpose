@@ -15,9 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:Merriweather;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/merriweather-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:Merriweather;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/merriweather-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:Merriweather;font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/merriweather-latin-900-normal.woff2) format("woff2")}
+</style>
 <style>
   :root{
     --bg:#1c1b19; --bg2:#242320; --card:#2b2925; --text:#f3efe6; --muted:#b9b2a3;
@@ -121,6 +126,10 @@
   .err{display:none;color:#ffb4a2;font-size:14px;margin-top:10px}
 
   footer{padding:40px 0;color:var(--muted);font-size:14px}
+  .privacy{max-width:760px;margin:28px auto 0;padding:0 24px;color:var(--muted);font-size:14px;line-height:1.6}
+  .privacy summary{cursor:pointer;color:var(--text);font-weight:600}
+  .privacy h4{margin:18px 0 4px;color:var(--text);font-size:14px}
+  .privacy a{color:var(--gold)}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   /* Welcome video: embedded YouTube player in the hero */
@@ -242,9 +251,25 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Matti Siitonen · Walk of Purpose</span>
+    <span>© 2026 Matti Siitonen · Walk of Purpose · <a href="#privacy" onclick="document.getElementById('privacy').open=true">Privacy</a></span>
     <span>Follow the journey on <a href="https://www.youtube.com/@mattithewalkingguy" rel="noopener">YouTube</a></span>
   </div>
+  <details class="privacy" id="privacy">
+    <summary>Privacy notice</summary>
+    <h4>Who I am</h4>
+    <p>Walk of Purpose is run by me, Matti Siitonen, in Amsterdam, the Netherlands. Questions or requests: <a href="mailto:mattisiitonen01@gmail.com">mattisiitonen01@gmail.com</a>.</p>
+    <h4>What I collect and why</h4>
+    <p>Your email address, when you sign up, to send you the habit tracker, the call details and the weekly email. If you join the WhatsApp group, your phone number and WhatsApp name are visible to me and the other members, so we can run the group and the weekly calls. I collect nothing else, and I never sell or share your data for advertising.</p>
+    <h4>Legal basis</h4>
+    <p>Your consent when you sign up or join the group. You can withdraw it any time: unsubscribe with one click in any email, or leave the WhatsApp group.</p>
+    <h4>Who else handles it</h4>
+    <p>MailerLite stores the email list and sends the emails. WhatsApp (Meta) runs the group and the calls. The welcome video is played by YouTube (Google) in privacy-enhanced mode. The page is hosted on GitHub Pages.</p>
+    <h4>How long I keep it</h4>
+    <p>Your email: until you unsubscribe. WhatsApp: the group closes when the program ends, March 25, 2027.</p>
+    <h4>Your rights</h4>
+    <p>You can ask to see, correct or delete your data at any time by emailing me. You can also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
+    <p>Last updated December 13, 2026.</p>
+  </details>
 </footer>
 </div>
 
