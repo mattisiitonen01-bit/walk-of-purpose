@@ -84,8 +84,9 @@
   .story p strong{color:var(--text)}
 
   /* Steps */
-  .how{display:block}
-  .how-media{margin:48px 0 0}
+  .how-section .wrap{max-width:1320px}
+  .how{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+  .how-media{margin:0}
   .how-media img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 12px 40px rgba(0,0,0,.35)}
   .how-media figcaption{margin-top:12px;font-size:14px;color:var(--muted,#a8a49c);text-align:center}
   .timeline{list-style:none;margin:30px 0 0;padding:0;position:relative}
@@ -152,7 +153,7 @@
     .hero p.lead{margin-top:12px}
     .story,.offer{grid-template-columns:1fr;gap:32px}
     .steps{grid-template-columns:1fr}
-    .how-media{margin-top:32px}
+    .how{grid-template-columns:1fr;gap:32px}
     section{padding:60px 0}
   }
 </style>
@@ -209,8 +210,8 @@
         <li class="tl-step"><span class="tl-n">2</span><div><h3>Set up your goal and habits</h3><p>The welcome email has your tracker. Get your copy, and write down your goal and ten small habits for January. Walking alone won't get you there. The habits you build around it will.</p></div></li>
         <li class="tl-step"><span class="tl-n">3</span><div><h3>Join the call on January 1</h3><p>At 11 AM New York time (16:00 UTC) we have our first group call to get things started. This WhatsApp community will help you stay consistent through the rainy days.</p></div></li>
       </ol>
-      <figure class="how-media"><img src="assets/tracker.webp" width="2000" height="898" alt="The 10X Habits Tracker filled in for a full month: ten daily habits ticked off, daily weigh-ins, and a scoreboard showing 3.2 lost" loading="lazy"><figcaption>The 10X Habits Tracker after one full month.</figcaption></figure>
     </div>
+    <figure class="how-media"><img src="assets/tracker.webp" width="2000" height="899" alt="The 10X Habits Tracker filled in for a full month: ten daily habits ticked off, daily weigh-ins, and a scoreboard showing 3.2 lost" loading="lazy"><figcaption>The 10X Habits Tracker after one full month.</figcaption></figure>
   </div>
 </section>
 
